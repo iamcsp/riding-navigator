@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171e24"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Riding Navigator V1.0</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="top"><div class="mark" aria-hidden="true">R</div><div><h1>RIDING NAVIGATOR</h1><p>라이딩 플래너 연동 · V1.0</p></div><span class="live">KAKAO</span></header>
+<main>
+<section class="panel import">
+ <div class="heading"><h2>라이딩 코스</h2><label class="filebutton">프로젝트 열기<input id="file" type="file" accept=".json,application/json"></label></div>
+ <p id="filename" class="muted">Mac에서 저장한 라이딩코스.json을 선택하세요.</p>
+ <div id="feedback" role="status" aria-live="polite"></div>
+ <div id="empty"><p>경유지를 자동으로 나누고 카카오맵에서 실제 길안내를 시작합니다.</p><p class="muted">API 키가 필요하지 않습니다.</p></div>
+</section>
+<div id="ride" hidden>
+ <section class="panel stats">
+ <div class="heading"><h2>진행 상황</h2><span id="counter" class="accent"></span></div>
+ <div class="progress" role="progressbar" aria-label="확인된 지점 진행률" aria-valuemin="0" aria-valuemax="100"><div id="bar"></div></div>
+ <div class="metrics"><div><b id="distance">—</b><span>원본 계획 거리</span></div><div><b id="remaining">—</b><span>남은 구간</span></div><div><b id="passed">—</b><span>PASS</span></div></div>
+ </section>
+ <section class="panel current">
+ <div class="heading"><h2 id="segmentTitle">현재 구간</h2><span id="viaCount" class="muted"></span></div>
+ <div id="currentPoints"></div>
+ <p class="segmentinfo" id="segmentDistance"></p>
+ <p id="roadWarning" class="warning" hidden></p>
+ <div id="actions">
+ <a id="launch" class="launch" href="#">카카오맵으로 길찾기 <span aria-hidden="true">↗</span></a>
+ <p class="hint">카카오맵에서 경로를 검토하고 길안내를 시작하세요. 속도·단속카메라·음성 안내는 카카오맵에서 제공됩니다.</p>
+ <a id="web" class="web" href="#" target="_blank" rel="noopener">앱이 열리지 않을 때: 모바일 웹 길찾기</a>
+ <button id="advance" class="primary">구간 완료 · 다음 구간</button>
+ <p class="hint">정차 후 도착을 확인하고 누르세요. 카카오맵의 종료 상태는 자동으로 전달되지 않습니다.</p>
+ </div>
+ <button id="undo" class="secondary">이전 구간으로 되돌리기</button>
+ </section>
+ <details class="panel" open><summary>남은 경유지 <span id="pointCount"></span></summary><p class="hint">선택 방문 지점은 정차 후 PASS 처리할 수 있습니다. 필수 경유지와 보정점은 유지됩니다.</p><div id="upcoming"></div></details>
+ <details class="panel"><summary>등록한 고급휘발유</summary><p class="hint">프로젝트에 등록된 고급유 경유지만 표시합니다. 최신 판매 여부와 가격은 별도 확인하세요.</p><div id="fuel"></div></details>
+ <details class="panel"><summary>남은 구간 전체 보기</summary><div id="groups"></div></details>
+ <section class="panel caution"><h2>라이딩 전 확인</h2><p>카카오맵이 경유점 사이의 경로를 다시 계산합니다. 원본 궤적과 동일하지 않을 수 있습니다. 자동차 기준 길찾기이므로 이륜차 통행금지 도로와 자동차전용도로·고속도로를 반드시 확인하세요. 주행 중에는 조작하지 마세요.</p><button id="reset" class="secondary">진행 초기화</button></section>
+ </div>
+</main>
+<footer>Riding Navigator · 프로젝트는 이 기기의 브라우저에만 저장</footer>
+<script src="./core.js"></script><script src="./app.js"></script>
+</body></html>
